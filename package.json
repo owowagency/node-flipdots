@@ -5,16 +5,18 @@
 	"type": "module",
 	"scripts": {
 		"dev": "nodemon src/index.js --dev",
-		"start": "node src/index.js"
+		"dev:emu": "nodemon src/index.js --dev --emulator",
+		"start": "node src/index.js",
+		"emulator": "flipdisc --port=8080"
 	},
-	"author": "Stef van Wijchen (OWOW)",
+	"author": "owowagency",
 	"license": "ISC",
 	"description": "",
 	"devDependencies": {
 		"nodemon": "^3.1.10"
 	},
 	"dependencies": {
-		"canvas": "^3.1.0",
-		"@owowagency/flipdot-emu": "file:packages/owowagency-flipdot-emu-1.0.0.tgz"
+		"@owowagency/flipdisc": "^1.0.5",
+		"canvas": "^3.1.0"
 	}
 }

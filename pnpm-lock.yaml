@@ -8,9 +8,9 @@ importers:
 
   .:
     dependencies:
-      '@owowagency/flipdot-emu':
-        specifier: file:packages/owowagency-flipdot-emu-1.0.0.tgz
-        version: file:packages/owowagency-flipdot-emu-1.0.0.tgz
+      '@owowagency/flipdisc':
+        specifier: ^1.0.5
+        version: 1.0.5
       canvas:
         specifier: ^3.1.0
         version: 3.1.0
@@ -21,9 +21,8 @@ importers:
 
 packages:
 
-  '@owowagency/flipdot-emu@file:packages/owowagency-flipdot-emu-1.0.0.tgz':
-    resolution: {integrity: sha512-ahMBcYlyR3luSeRyXALLvMoZxaSDM6VhXkN2m5lmnx0uZ22gRMs8Jo8lW4ePiTUJQ3sVXQPXSorCqj3CsBz3QQ==, tarball: file:packages/owowagency-flipdot-emu-1.0.0.tgz}
-    version: 1.0.0
+  '@owowagency/flipdisc@1.0.5':
+    resolution: {integrity: sha512-l+otidrbN6wIE6AO0yRhmtLZbJQeKNxW8RESnuuyAxUncstwgq5RoyB/rG74hSxOdPR1pZlkAq3X9ILt0D3ELw==}
     hasBin: true
 
   '@serialport/binding-mock@10.2.2':
@@ -354,7 +353,7 @@ packages:
 
 snapshots:
 
-  '@owowagency/flipdot-emu@file:packages/owowagency-flipdot-emu-1.0.0.tgz':
+  '@owowagency/flipdisc@1.0.5':
     dependencies:
       serialport: 13.0.0
     transitivePeerDependencies:
@@ -363,7 +362,7 @@ snapshots:
   '@serialport/binding-mock@10.2.2':
     dependencies:
       '@serialport/bindings-interface': 1.2.2
-      debug: 4.4.0
+      debug: 4.4.1(supports-color@5.5.0)
     transitivePeerDependencies:
       - supports-color
 

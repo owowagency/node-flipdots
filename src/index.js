@@ -3,16 +3,17 @@ import { createCanvas, registerFont } from "canvas";
 import fs from "node:fs";
 import path from "node:path";
 import { FPS, LAYOUT } from "./settings.js";
-import { Display } from "@owowagency/flipdot-emu";
+import { Display } from "@owowagency/flipdisc";
 import "./preview.js";
 
 const IS_DEV = process.argv.includes("--dev");
+const USE_EMULATOR = process.argv.includes("--emulator");
 
 // Create display
 const display = new Display({
 	layout: LAYOUT,
 	panelWidth: 28,
-	isMirrored: true,
+	isMirrored: false,
 	transport: !IS_DEV ? {
 		type: 'serial',
 		path: '/dev/ttyACM0',
@@ -20,9 +21,13 @@ const display = new Display({
 	} : {
 		type: 'ip',
 		host: '127.0.0.1',
-		port: 3000
+		port: 8080
 	}
 });
+
+if (USE_EMULATOR) {
+  display.connect();
+}
 
 const { width, height } = display;
 
@@ -63,8 +68,11 @@ ticker.start(({ deltaTime, elapsedTime }) => {
 	// Clear the console
 	console.clear();
 	console.time("Write frame");
-	console.log(`Rendering a ${width}x${height} canvas`);
-	console.log("View at http://localhost:3000/view");
+  console.log(`Rendering a ${width}x${height} canvas`);
+	if (!USE_EMULATOR) {
+    console.log("View at http://localhost:3000/view");
+	}
+  console.log(`dev: ${IS_DEV}, emulator: ${USE_EMULATOR}`);
 
 	ctx.clearRect(0, 0, width, height);
 
@@ -133,7 +141,7 @@ ticker.start(({ deltaTime, elapsedTime }) => {
 		ctx.putImageData(imageData, 0, 0);
 	}
 
-	if (IS_DEV) {
+	if (IS_DEV && !USE_EMULATOR) {
 		// Save the canvas as a PNG file
 		const filename = path.join(outputDir, "frame.png");
 		const buffer = canvas.toBuffer("image/png");
